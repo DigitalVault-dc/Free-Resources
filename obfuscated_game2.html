@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디지털 탈출 게임 - 미션 포레스트</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', sans-serif;
+    text-align: center;
+    background-color: #eef7ff;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    display: none;
+    padding: 40px;
+  }
+  .active {
+    display: block;
+  }
+  button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  input {
+    padding: 10px;
+    font-size: 16px;
+  }
+  .bg1 { background: url('https://cdn.pixabay.com/photo/2017/02/20/18/03/forest-2083492_1280.jpg') center/cover; }
+  .bg2 { background: url('https://cdn.pixabay.com/photo/2016/03/09/09/17/maze-1246260_1280.jpg') center/cover; }
+  .bg3 { background: url('https://cdn.pixabay.com/photo/2017/08/30/07/51/space-2694030_1280.jpg') center/cover; }
+  .overlay {
+    background-color: rgba(255,255,255,0.85);
+    padding: 20px;
+    border-radius: 12px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<div id="page1" class="page active bg1">
+  <div class="overlay">
+    <h1>🌲 미션 포레스트 🌲</h1>
+    <p>당신은 마법의 숲에 갇혔어요!  
+    8개의 문제를 풀어야 탈출할 수 있습니다.</p>
+    <button onclick="nextPage(2)">시작하기</button>
+  </div>
+</div>
+
+<div id="page2" class="page bg2">
+  <div class="overlay">
+    <h2>1단계: 규칙 찾기</h2>
+    <p>2, 4, 8, 16, ( ? )  
+    다음에 올 숫자는?</p>
+    <input type="text" id="answer1">
+    <button onclick="checkAnswer(1)">확인</button>
+    <p id="msg1"></p>
+  </div>
+</div>
+
+<div id="page3" class="page bg3">
+  <div class="overlay">
+    <h2>2단계: 논리 퍼즐</h2>
+    <p>토끼, 거북이, 여우가 달리기를 했어요.<br>
+    토끼는 여우보다 빠르고, 거북이는 여우보다 느려요.<br>
+    누가 2등일까요?</p>
+    <input type="text" id="answer2">
+    <button onclick="checkAnswer(2)">확인</button>
+    <p id="msg2"></p>
+  </div>
+</div>
+
+<div id="page4" class="page bg1">
+  <div class="overlay">
+    <h2>3단계: 암호 해독</h2>
+    <p>A=1, B=2, C=3 ... 일 때,  
+    “C A N” = ? (숫자로 써보세요)</p>
+    <input type="text" id="answer3">
+    <button onclick="checkAnswer(3)">확인</button>
+    <p id="msg3"></p>
+  </div>
+</div>
+
+<div id="page5" class="page bg2">
+  <div class="overlay">
+    <h2>4단계: 수학 추리</h2>
+    <p>어떤 수에 5를 더하면 20이 됩니다.  
+    그 수는 무엇일까요?</p>
+    <input type="text" id="answer4">
+    <button onclick="checkAnswer(4)">확인</button>
+    <p id="msg4"></p>
+  </div>
+</div>
+
+<div id="page6" class="page bg3">
+  <div class="overlay">
+    <h2>5단계: 단어 수수께끼</h2>
+    <p>“물”은 있지만 “얼음”은 없고,  
+    “불”은 있지만 “연기”는 없어요.  
+    이곳은 어디일까요? (힌트: 학교 안)</p>
+    <input type="text" id="answer5">
+    <button onclick="checkAnswer(5)">확인</button>
+    <p id="msg5"></p>
+  </div>
+</div>
+
+<div id="page7" class="page bg1">
+  <div class="overlay">
+    <h2>6단계: 도형 규칙</h2>
+    <p>삼각형은 3, 사각형은 4, 오각형은 5  
+    그렇다면 팔각형은?</p>
+    <input type="text" id="answer6">
+    <button onclick="checkAnswer(6)">확인</button>
+    <p id="msg6"></p>
+  </div>
+</div>
+
+<div id="page8" class="page bg2">
+  <div class="overlay">
+    <h2>7단계: 시간 문제</h2>
+    <p>지금 시간이 오후 3시라면,  
+    150분 뒤는 몇 시일까요?</p>
+    <input type="text" id="answer7">
+    <button onclick="checkAnswer(7)">확인</button>
+    <p id="msg7"></p>
+  </div>
+</div>
+
+<div id="page9" class="page bg3">
+  <div class="overlay">
+    <h2>8단계: 마지막 암호</h2>
+    <p>숫자 1부터 5까지 모두 더한 값은?</p>
+    <input type="text" id="answer8">
+    <button onclick="checkAnswer(8)">확인</button>
+    <p id="msg8"></p>
+  </div>
+</div>
+
+<div id="page10" class="page bg1">
+  <div class="overlay">
+    <h1>🎉 탈출 성공! 🎉</h1>
+    <p>축하합니다!  
+    모든 문제를 풀고 마법의 숲을 탈출했어요!</p>
+  </div>
+</div>
+
+<script>eval(decodeURIComponent(escape(atob('CmNvbnN0IGFuc3dlcnMgPSB7CiAgMTogIjMyIiwKICAyOiAi7Jes7JqwIiwKICAzOiAiMzEzMTQiLAogIDQ6ICIxNSIsCiAgNTogIuqzvO2VmeyLpCIsCiAgNjogIjgiLAogIDc6ICI17IucMzDrtoQiLAogIDg6ICIxNSIKfTsKCmZ1bmN0aW9uIG5leHRQYWdlKG51bSkgewogIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy5wYWdlJykuZm9yRWFjaChwID0+IHAuY2xhc3NMaXN0LnJlbW92ZSgnYWN0aXZlJykpOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwYWdlJyArIG51bSkuY2xhc3NMaXN0LmFkZCgnYWN0aXZlJyk7Cn0KCmZ1bmN0aW9uIGNoZWNrQW5zd2VyKG51bSkgewogIGNvbnN0IGlucHV0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2Fuc3dlcicgKyBudW0pLnZhbHVlLnRyaW0oKTsKICBjb25zdCBtc2cgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbXNnJyArIG51bSk7CiAgaWYgKGlucHV0ID09PSBhbnN3ZXJzW251bV0pIHsKICAgIG1zZy50ZXh0Q29udGVudCA9ICLsoJXri7XsnbTsl5DsmpQhIOuLpOydjCDri6jqs4TroZwg7J2064+Z7ZWp64uI64ukLiI7CiAgICBzZXRUaW1lb3V0KCgpID0+IG5leHRQYWdlKG51bSArIDIpLCAxMDAwKTsKICB9IGVsc2UgewogICAgbXNnLnRleHRDb250ZW50ID0gIuuLpOyLnCDsg53qsIHtlbTrs7TshLjsmpQhIjsKICB9Cn0K'))));</script>
+
+</body>
+</html>
